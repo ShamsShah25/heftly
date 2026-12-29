@@ -65,7 +65,7 @@ export function planSession(ranked: Ranked[], minutes: number): PlanStep[] {
 export function explain(r: Ranked, today: string): string {
   const { task, course, pressure, hoursLeft } = r;
   const worth = task.weight > 0 ? `It carries ${fmt(task.weight)}% of ${course.name}` : `It has no weight set in ${course.name}`;
-  const hrs = hoursLeft < 1 ? `${Math.round(hoursLeft * 60)} minutes` : `${fmt(hoursLeft)} hours`;
+  const hrs = hoursLeft < 1 ? `${Math.round(hoursLeft * 60)} minutes` : `${fmt(hoursLeft)} ${fmt(hoursLeft) === "1" ? "hour" : "hours"}`;
   if (!task.due) return `${worth} and needs about ${hrs}. Add a due date when it is announced.`;
   const d = daysUntil(task.due, today);
   if (d < 0) return `${worth} and the date has passed. Check whether late work is still accepted before you spend time on it.`;
