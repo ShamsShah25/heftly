@@ -1,5 +1,7 @@
 # Heftly
 
+Live at https://useheftly.vercel.app
+
 Tells college and university students what to work on right now, based on marks, deadlines and the time they have. Free, with no account.
 
 ## Run it
