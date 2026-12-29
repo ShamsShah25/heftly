@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #eef4fa; --card: #ffffff; --ink: #10243e; --soft: #4a5f78; --line: #c5d4e4;
+  --link: #1a55bd; --bad: #b3261e; --sun: #ffc83d; --sun-edge: #d39a0c; --block-ink: #10243e;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0f1d31; --card: #182b45; --ink: #edf4fc; --soft: #a9bcd2; --line: #38506d; --link: #9cc5ff; --bad: #ffb0a8; }
+}
+@theme inline {
+  --color-paper: var(--paper); --color-card: var(--card); --color-ink: var(--ink); --color-soft: var(--soft);
+  --color-line: var(--line); --color-link: var(--link); --color-bad: var(--bad); --color-sun: var(--sun);
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-display: "Gabarito Variable", system-ui, sans-serif;
+}
+@layer base {
+  html { scroll-padding-top: 1rem; }
+  body { background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
+  button, select, summary, [type="checkbox"], [type="radio"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; opacity: 0.55; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+}
+@layer components {
+  .wrap { width: min(100% - 2rem, 66rem); margin-inline: auto; }
+  .link { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  /* Buttons are blocks too: they have a side, and pressing one pushes it down. */
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.875rem; padding: 0.5rem 1.15rem; border-radius: 6px;
+    background: var(--sun); color: var(--block-ink); font-weight: 700; box-shadow: 0 4px 0 var(--sun-edge); transition: transform 90ms, box-shadow 90ms; }
+  .btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 var(--sun-edge); }
+  .btn-quiet { background: var(--card); color: var(--ink); box-shadow: 0 4px 0 var(--line), inset 0 0 0 1px var(--line); }
+  .btn-quiet:active:not(:disabled) { box-shadow: inset 0 0 0 1px var(--line); }
+  .text-btn { min-height: 2.75rem; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .field { width: 100%; min-height: 2.75rem; padding: 0.45rem 0.7rem; border-radius: 6px; border: 1px solid var(--soft); background: var(--card); color: var(--ink); }
+  .label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+  .prose { max-width: 42rem; }
+  .prose h2 { font-size: 1.5rem; margin: 2.25rem 0 0.6rem; }
+  .prose p, .prose ul, .prose ol { margin-block: 0.85rem; }
+  .prose ul { list-style: disc; padding-inline-start: 1.3rem; }
+  .prose ol { list-style: decimal; padding-inline-start: 1.5rem; }
+  .prose li { margin-block: 0.35rem; }
+  .slab { transition: transform 420ms cubic-bezier(0.3, 1.3, 0.5, 1); }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
